@@ -50,6 +50,14 @@ typedef struct dictType {
     void (*valDestructor)(void *privdata, void *obj);     //字典释放val时调用
 } dictType;
 
+//哈希表
+typedef struct dictht {
+    dictEntry **table;      //槽，每个槽是个链表
+    unsigned long size;     //槽的个数
+    unsigned long sizemask; //key计算出来的哈希值与该掩码运算下，取适当的值 
+    unsigned long used;     //该哈希表已经装载的元素数量
+} dictht;
+
 typedef struct dict {
     dictType *type;
     void *privdata;      
