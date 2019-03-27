@@ -67,3 +67,12 @@ typedef struct dict {
 } dict;
 ```
 
+## 整数集合
+整数集合是有序集合，当新添加超出范围的数时进行整型提升。
+```c++
+typdef struct intset {
+    uint32_t encoding;  //存储编码方式,int26,int32,int64
+    uint32_t length;    //存储元素个数
+    int8_t contents[];  //存储字节
+} inttset;
+```
