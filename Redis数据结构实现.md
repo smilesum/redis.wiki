@@ -76,3 +76,21 @@ typdef struct intset {
     int8_t contents[];  //存储字节
 } inttset;
 ```
+## 跳跃表
+```c++
+typedef struct zskiplistNode {
+    robj *obj;     //节点指向的对象
+    double score;  //对象的优先级
+    struct zskiplistNode *backward;     //每个节点指向的前一个节点，用于在删除节点时迅速获取尾节点
+    struct zskiplistLevel {
+        struct zskiplistNode *forward;  //每个节点该层指向的下一个节点
+        unsigned int span;   //跨度，即到forward的距离差
+    } level[];
+} zskiplistNode;
+
+typedef struct zskiplist {
+    struct zskiplistNode *header, *tail;
+    unsigned long length;   //跳跃表的节点数量
+    int level;          //表中当前出现的最大层，不包括表头
+} zskiplist;
+```
