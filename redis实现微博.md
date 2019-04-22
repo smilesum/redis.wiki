@@ -57,3 +57,10 @@ foreach( $fans as $fanid)  {
      redis->lpush("receivepost:$fanid", $postid)  //将微博id推送到粉丝微博列表
 }
 ```
+
+## 最新注册用户显示(或最新微博展示)
+```php
+注册用户userid后
+redis->lpush("newuserlink", $userid)  //从列表头部插入
+redis->ltrim("newuserlink", 0，49)  //取最新注册的50个用户
+```
