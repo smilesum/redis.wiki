@@ -32,3 +32,7 @@ redis->set("user:username:$username:userid", $userid)     //通过用户名获�
 2. redis->get("user:username:$username:userid")  //获取用户id,检测用户是否存在
 3. redis->get("user:username:$username:password")  //检测用户密码是否正确。
 ```
+
+## 粉丝关系
+```java
+```
