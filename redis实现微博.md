@@ -1,6 +1,6 @@
 ## 表设计
 用户表设计
-```java
+```php
 全局变量: globalUsedId
 
 用户表设计：
@@ -18,7 +18,7 @@ redis->set("user:username:$username:password", $password) //通过用户名获�
 redis->set("user:username:$username:userid", $userid)     //通过用户名获取用户id
 ```
 ## 用户注册
-```java
+```php
 1. 获取用户表单上传的用户名和密码
 2. redis->get("user:username:$username:userid")   //判断用户名是否已经存在，存在则报错
 3. userid=redis->do(incr globalUserId)  //新增用户，并将最新值最为用户id
@@ -27,12 +27,33 @@ redis->set("user:username:$username:userid", $userid)     //通过用户名获�
 6. redis->set("user:username:$username:userid", $userid)   //username->userid
 ```
 ## 用户登录
-```java
+```php
 1. 获取用户表单上传的用户名和密码
 2. redis->get("user:username:$username:userid")  //获取用户id,检测用户是否存在
 3. redis->get("user:username:$username:password")  //检测用户密码是否正确。
 ```
 
 ## 粉丝关系
-```java
+```php
+用集合存储
+redis->set("$userid:following", $star) //将star添加到userid的关注列表中 
+redis->set("$star:followers", $userid) //将userid添加到star的粉丝列表中
+
+redis->scard("$userid:following")  //获取用户userid的关注人数
+redis->scard("$userid:followers")  //获取用户userid的粉丝人数
+```
+## 微博发布与推送
+```php
+发布
+$postid = redis->incr("global:postid")  //微博唯一id
+redis->set("post:$postid:userid", $userid) //发布微博的作者
+redis->set("post:$postid:posttime", time.Time())  //发布时间
+redis->set("post:$postid:content", $content) //存储微博内容
+
+推送
+$fans = redis->smembers("$userid:followers")  //获取用户粉丝列表
+$fans[]=$userid    //发布的微博也要推送给自己
+foreach( $fans as $fanid)  {
+     redis->lpush("receivepost:$fanid", $postid)  //将微博id推送到粉丝微博列表
+}
 ```
