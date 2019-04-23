@@ -64,3 +64,26 @@ foreach( $fans as $fanid)  {
 redis->lpush("newuserlink", $userid)  //从列表头部插入
 redis->ltrim("newuserlink", 0，49)  //取最新注册的50个用户
 ```
+
+## 用户登录自动跳转
+```php
+检测到用户登录状态后，自动跳转到主页
+用户第一次登录后，通过
+setcookie("username", $username) 设置cookie
+用户之后的请求中，都将在http请求头中携带username字段
+服务端再解析出相应的头:
+$_COOKIE["username"] 如果读取到则进行跳转。
+```
+
+## 加强cookie安全
+```php
+攻击者可以通过伪造cooike来访问其他人的记录
+我们在第一次用户登录时，cookie中再添加一个随机数，并写入redis，之后用户每次访问时再判断传来的cookie是否与
+redis中的一致
+function islogin() {
+    $secret = redis->get("user:userid".$_COOKIE["userid"],":authsecret");
+    if ($_COOKIE["secret"] != $secret) {
+        return false
+    }
+}
+```
