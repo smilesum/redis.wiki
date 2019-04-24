@@ -87,3 +87,8 @@ function islogin() {
     }
 }
 ```
+
+## 用哈希数据存储微博
+```php
+$r->hmset("post:postid".$postid, array('userid' => $userid, 'time' => time(), 'content' => $content))
+```
