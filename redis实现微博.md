@@ -92,3 +92,19 @@ function islogin() {
 ```php
 $r->hmset("post:postid".$postid, array('userid' => $userid, 'time' => time(), 'content' => $content))
 ```
+
+## 关系数据库和非关系数据库的转换
+关系数据库
+user表
+
+|  表名 | user |  |
+| ------ | ------ | ------ |
+|  userid | username | password |
+| 1 | lihong | 12345 |
+
+非关系数据库
+
+|  key前缀 | user |  |
+| ------ | ------ | ------ |
+|  user:userid | user:userid:$userid:username | user:userid:$userid:password |
+| 1 | lihong | 12345 |
