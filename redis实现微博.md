@@ -108,3 +108,6 @@ user表
 | ------ | ------ | ------ |
 |  user:userid | user:userid:$userid:username | user:userid:$userid:password |
 | 1 | lihong | 12345 |
+
+## 粉丝拉取模式
+背景：原有的推送模式，明星每发送微博就push到粉丝的列表中，很可能粉丝很久没登录或者根本不想看那么多的微博，造成浪费，所以我们改成粉丝pull模式。
