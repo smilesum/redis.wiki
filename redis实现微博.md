@@ -112,12 +112,15 @@ user表
 ## 粉丝拉取模式
 背景：原有的推送模式，明星每发送微博就push到粉丝的列表中，很可能粉丝很久没登录或者根本不想看那么多的微博，造成浪费，所以我们改成粉丝pull模式。
 ```php
-lastpull = redis->get('lastpull:userid'.$userid)  //获取用户最后收到的微博id
+lastpull = redis->get('lastpull:userid'.$userid) //获取用户最后收到的微博id
 $latest = array()
 foreach($star as $s) {
-    $latest = array_merge($latest, $redis->zrangebyscore("starpost:userid:".$s, $lastpull, 1<<31))  //
+    $latest = array_merge($latest, $redis->zrangebyscore("starpost:userid:".$s, $lastpull + 1, 1<<32-1))  //
     //获取当前用户关注但还未订阅的微博
 }
 sort($latest);  //明星之间不是按时间严格的，所以需要重新排序
-
-```
+forecach($latest as $l)  {
+       redis->lpush("receivepost".$userid, $l)
+} 
+redis->ltrim("receivepost".$userid, 0, 999)  //取最新的1000条。
+``` 
